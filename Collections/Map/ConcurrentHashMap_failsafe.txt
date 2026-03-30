@@ -1,0 +1,45 @@
+Also, those collections which don't use fail-fast concept may not necessarily create clone/snapshot of it in memory to avoid ConcurrentModificationException. For example, in case of ConcurrentHashMap, it does not operate on a separate copy although it is not fail-fast. Instead, it has semantics that is described by the official specification as weakly consistent(memory consistency properties in Java). Below code snippet will demonstrate this:
+Example of Fail-Safe Iterator which does not create separate copy
+
+
+
+
+// Java program to illustrate
+// Fail-Safe Iterator which
+// does not create separate copy
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Iterator;
+​
+public class FailSafeItr {
+    public static void main(String[] args)
+    {
+​
+        // Creating a ConcurrentHashMap
+        ConcurrentHashMap<String, Integer> map
+            = new ConcurrentHashMap<String, Integer>();
+​
+        map.put("ONE", 1);
+        map.put("TWO", 2);
+        map.put("THREE", 3);
+        map.put("FOUR", 4);
+​
+        // Getting an Iterator from map
+        Iterator it = map.keySet().iterator();
+​
+        while (it.hasNext()) {
+            String key = (String)it.next();
+            System.out.println(key + " : " + map.get(key));
+​
+            // This will reflect in iterator.
+            // Hence, it has not created separate copy
+            map.put("SEVEN", 7);
+        }
+    }
+}
+Output
+
+ONE : 1
+FOUR : 4
+TWO : 2
+THREE : 3
+SEVEN : 7

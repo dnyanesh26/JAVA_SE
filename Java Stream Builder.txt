@@ -1,0 +1,62 @@
+In Java, Stream.Builder<T> is a mutable builder for creating Stream<T> instances. It provides a way to construct a stream by adding elements individually, which can be more efficient than creating an intermediate collection like an ArrayList and then converting it to a stream, especially when the elements are generated one by one.
+Key characteristics and usage:
+Creation: A Stream.Builder instance is obtained using the static Stream.builder() factory method.
+Java
+
+    Stream.Builder<String> builder = Stream.builder();
+Adding Elements: Elements are added to the builder using the add(T t) method. This method can be chained.
+Java
+
+    builder.add("element1").add("element2");
+Building the Stream: Once all elements are added, the build() method is called to create the Stream object. After build() is called, no more elements can be added to that specific builder instance.
+Java
+
+    Stream<String> stream = builder.build();
+Lifecycle:
+A Stream.Builder has a lifecycle:
+Building phase: Elements can be added using add().
+Built phase: After build() is called, no more elements can be added.
+Ordered Stream:
+The stream created by a Stream.Builder is ordered, meaning the elements appear in the stream in the same order they were added to the builder.
+Use Case:
+Stream.Builder is particularly useful when you need to construct a stream dynamically, where the elements are not readily available in a collection or array, but are generated or discovered one at a time.
+
+Stream.iterate in Java is a static method of the java.util.stream.Stream class used to generate sequential, ordered streams. It's particularly useful for creating streams of elements where each subsequent element is derived from the previous one using a given function.
+There are two main overloaded versions of Stream.iterate:
+Stream.iterate(T seed, UnaryOperator<T> f) (Java 8 and later):
+This version creates an infinite stream.
+seed: The initial element of the stream.
+f: A UnaryOperator function that is applied to the previous element to produce the next element in the stream.
+Since this generates an infinite stream, it's crucial to use a short-circuiting terminal operation like limit() to prevent infinite processing.
+Java
+
+    import java.util.stream.Stream;
+
+    public class IterateExample {
+        public static void main(String[] args) {
+            // Generate a stream of even numbers starting from 0, limited to 10 elements
+            Stream.iterate(0, n -> n + 2)
+                  .limit(10)
+                  .forEach(System.out::println);
+        }
+    }
+Stream.iterate(T seed, Predicate<T> hasNext, UnaryOperator<T> next) (Java 9 and later): 
+This version creates a finite stream.
+seed: The initial element.
+hasNext: A Predicate that determines whether the stream should continue. The stream terminates when this predicate returns false.
+next: A UnaryOperator function to generate the subsequent elements.
+Java
+
+    import java.util.stream.Stream;
+
+    public class IterateExampleFinite {
+        public static void main(String[] args) {
+            // Generate a stream of numbers less than 20, starting from 1 and doubling each time
+            Stream.iterate(1, n -> n < 20, n -> n * 2)
+                  .forEach(System.out::println);
+        }
+    }
+Key Points:
+Stream.iterate is a powerful tool for generating sequences based on a recursive rule.
+The Java 9 version with the Predicate parameter provides a cleaner way to create finite streams compared to using limit() with the Java 8 version.
+Be mindful of creating infinite streams and always apply a limit() or use the finite version to avoid resource exhaustion.

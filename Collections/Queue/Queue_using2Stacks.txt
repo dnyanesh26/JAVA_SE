@@ -1,0 +1,17 @@
+A Queue, which operates on a First-In, First-Out (FIFO) principle, can be implemented using two Stacks, which operate on a Last-In, First-Out (LIFO) principle. This implementation typically involves two stacks, let's call them stack1 and stack2.
+
+Logic:
+Enqueue Operation (Adding an element):
+To maintain the FIFO order, elements are directly pushed onto stack1. This stack acts as the "input" or "enqueue" stack.
+Dequeue Operation (Removing an element):
+If stack2 is not empty, the top element of stack2 is popped and returned. This is the most efficient case as the elements in stack2 are already in the correct order for dequeuing.
+If stack2 is empty, all elements are moved from stack1 to stack2. This is done by repeatedly popping elements from stack1 and pushing them onto stack2. This process reverses the order of elements from stack1, effectively placing the oldest element (the one that should be dequeued first) at the top of stack2. After the transfer, the top element of stack2 is popped and returned.
+Potential Efficiency Implications:
+Enqueue:
+The enqueue operation is generally efficient, taking O(1) time as it involves a single push operation onto stack1.
+Dequeue:
+The dequeue operation has two scenarios:
+Best Case: If stack2 is not empty, it's an O(1) operation as it involves a single pop from stack2.
+Worst Case: If stack2 is empty, all elements from stack1 must be transferred to stack2. If N elements are in stack1, this transfer involves N pop operations from stack1 and N push operations onto stack2, resulting in an O(N) time complexity for that specific dequeue operation.
+Amortized Analysis:
+While a single dequeue operation can be O(N) in the worst case, the amortized time complexity for both enqueue and dequeue operations is O(1). This is because each element is pushed onto stack1 once, popped from stack1 once, pushed onto stack2 once, and popped from stack2 once over its lifetime in the queue. The cost of transferring elements is distributed across multiple dequeue operations.

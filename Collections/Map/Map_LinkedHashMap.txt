@@ -1,0 +1,22 @@
+LinkedHashMap maintains insertion order by combining the features of a hash table with a doubly linked list. While it uses a hash table (inherited from HashMap) for efficient key-value storage and retrieval, it adds an extra layer of organization to preserve the order in which elements were inserted.
+Here's how it works:
+Doubly Linked List:
+In addition to the internal array and linked lists used by HashMap to handle hash collisions, LinkedHashMap maintains a separate, global doubly linked list that connects all its entries. Each entry in the LinkedHashMap (which is a subclass of HashMap's Node and is often referred to as LinkedHashMapEntry) contains two extra pointers: before and after. These pointers link entries together in the order of their insertion.
+Insertion:
+When a new key-value pair is inserted into the LinkedHashMap:
+It is first placed into the appropriate bucket in the hash table, similar to a regular HashMap.
+Simultaneously, this new entry is added to the end of the global doubly linked list. Its before pointer is set to point to the previously last entry, and the after pointer of the previous last entry is updated to point to the new entry.
+Iteration:
+When iterating over a LinkedHashMap (e.g., using an iterator or a for-each loop), the iteration traverses this global doubly linked list, ensuring that elements are returned in the exact order they were originally inserted.
+Essentially, LinkedHashMap leverages the fast lookups of a hash table while adding the sequential ordering capability of a doubly linked list, providing a map that remembers the insertion sequence of its elements.
+
+LinkedHashMap in Java offers two primary ordering modes for its elements: insertion order and access order.
+Insertion Order (Default):
+By default, a LinkedHashMap maintains the order in which elements are inserted into the map.
+When iterating over the map (e.g., using entrySet(), keySet(), or values()), the elements will be returned in the sequence they were initially added.
+Reinserting a key (updating its value) does not change its position in the insertion order.
+Access Order:
+To enable access order, a specific constructor of LinkedHashMap must be used: LinkedHashMap(int initialCapacity, float loadFactor, boolean accessOrder), with accessOrder set to true.
+In this mode, the order of iteration reflects the order in which elements were last accessed, from least-recently accessed to most-recently accessed. 
+Invoking methods like get(Object key), put(K key, V value), or putAll(Map<? extends K,? extends V> m) on an existing entry will cause that entry to be moved to the end of the internal linked list, effectively making it the most recently accessed.
+This mode is particularly useful for implementing Least Recently Used (LRU) caches, where the oldest (least recently accessed) entry can be easily identified and removed when the cache exceeds a certain size (often by overriding the removeEldestEntry() method).

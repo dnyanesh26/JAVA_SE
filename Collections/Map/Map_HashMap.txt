@@ -1,0 +1,17 @@
+HashMap is a fundamental data structure in Java that implements the Map interface, storing data in key-value pairs. It provides efficient operations for adding, retrieving, and manipulating these pairs. 
+Here are some common HashMap methods with examples:
+put(K key, V value): Inserts a key-value mapping into the HashMap. If the key already exists, the old value is replaced with the new one.
+
+get(Object key): Retrieves the value associated with the specified key. Returns null if the key is not found.
+
+remove(Object key): Removes the key-value mapping for the specified key.
+
+containsKey(Object key): Checks if the HashMap contains the specified key. Returns true if present, false otherwise.
+
+containsValue(Object value): Checks if the HashMap contains the specified value. Returns true if present, false otherwise.
+
+size(): Returns the number of key-value mappings in the HashMap. 
+
+isEmpty(): Checks if the HashMap is empty. Returns true if it contains no key-value mappings, false otherwise.
+
+clear(): Removes all key-value mappings from the HashMap, making it empty.

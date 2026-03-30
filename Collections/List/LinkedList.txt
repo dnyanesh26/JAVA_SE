@@ -1,0 +1,3 @@
+The underlying data structure of LinkedList in Java is a doubly linked list.
+This means that each element (or "node") in the LinkedList holds not only a reference (or "pointer") to the next element in the sequence but also a reference to the previous element. This dual-directional referencing allows for efficient traversal in both forward and backward directions, and also facilitates quick insertion and deletion operations, especially in the middle of the list, as only the references of the surrounding nodes need to be updated, rather than shifting elements as in an array-based structure.
+

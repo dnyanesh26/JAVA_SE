@@ -1,0 +1,39 @@
+
+Java 8:
+
+Lambda Expressions: Provided a concise way to represent anonymous functions.
+Stream API: Enabled functional-style operations on collections of elements, supporting sequential and parallel execution.
+Default Methods: Allowed adding new methods to interfaces without breaking existing implementations.
+Date and Time API (java.time): Introduced a modern and comprehensive API for handling dates and times.
+Method References: Provided a shorthand syntax for lambda expressions that simply call an existing method.
+The Optional class was introduced in Java 8.
+
+
+
+Java 11:
+HTTP Client API: Introduced a new, standardized API for making HTTP requests, supporting HTTP/2 and WebSockets.
+Local-Variable Syntax for Lambda Parameters: Allowed var to be used for local variables in lambda expressions.
+New String Methods: Added methods like isBlank(), lines(), strip(), repeat(), etc., for enhanced string manipulation.
+Files.writeString() and Files.readString(): Simplified reading and writing of string content to and from files. 
+
+Java 17:
+Sealed Classes:
+Provided a mechanism to restrict which classes or interfaces can extend or implement a sealed class or interface.
+Records:
+Introduced a compact syntax for declaring data-only classes, reducing boilerplate code.
+Pattern Matching for instanceof:
+Simplified the common pattern of checking an object's type and then casting it.
+Enhanced Pseudo-Random Number Generators:
+Introduced new interfaces and implementations for improved random number generation.
+Restoring Always-Strict Floating-Point Semantics:
+Ensured consistent floating-point behavior across platforms.
+
+
+Java 21:
+Virtual Threads (Project Loom): Introduced lightweight threads that significantly improve concurrency and throughput for I/O-bound applications.
+Sequenced Collections: Introduced new interfaces (SequencedCollection, SequencedSet, SequencedMap) to represent collections with a defined encounter order.
+Record Patterns: Enabled pattern matching on record components, simplifying data extraction from records.
+Pattern Matching for Switch (Finalized): Standardized the enhanced switch expressions that allow pattern matching.
+String Templates (Preview): Introduced a new way to embed expressions directly within string literals.
+
+https://medium.com/@a.r.m.monesan_9577/java-8-vs-java-11-vs-java-17-vs-java-21-a-comprehensive-comparison-aa4635f9c3fe

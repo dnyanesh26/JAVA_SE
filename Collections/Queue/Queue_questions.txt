@@ -1,0 +1,65 @@
+Interview questions related to queues and their implementation in Java often cover both theoretical understanding and practical coding skills.
+Theoretical Questions:
+What is a Queue? Explain the First-In-First-Out (FIFO) principle and contrast it with a Stack (LIFO).
+What are the primary operations of a Queue? Describe enqueue, dequeue, peek, isEmpty, and size.
+Discuss different types of Queues. (e.g., Priority Queue, Circular Queue, Double-Ended Queue/Deque). Explain their characteristics and use cases.
+When would you choose a Queue over other data structures like Arrays or Linked Lists? Provide real-world examples of Queue applications (e.g., CPU scheduling, message queues, BFS).
+Explain the time complexity of Queue operations. Discuss O(1) for enqueue and dequeue in typical linked-list implementations.
+How can a Queue be implemented using two Stacks? Explain the logic and potential efficiency implications.
+Implementation and Coding Questions:
+Implement a Queue in Java using an array. Discuss the limitations (fixed size) and how to overcome them (circular array).
+Java
+
+    class ArrayQueue<T> {
+        private T[] data;
+        private int front;
+        private int rear;
+        private int size;
+        private int capacity;
+
+        public ArrayQueue(int capacity) {
+            this.capacity = capacity;
+            this.data = (T[]) new Object[capacity];
+            this.front = 0;
+            this.rear = -1;
+            this.size = 0;
+        }
+
+        public void enqueue(T item) {
+            // Implementation details for circular array
+        }
+
+        public T dequeue() {
+            // Implementation details for circular array
+            return null; 
+        }
+
+        public T peek() {
+            // Implementation details
+            return null;
+        }
+
+        public boolean isEmpty() {
+            return size == 0;
+        }
+    }
+Implement a Queue in Java using a LinkedList (or a custom linked list).
+Java
+
+    import java.util.LinkedList;
+    import java.util.Queue;
+
+    public class LinkedListQueueExample {
+        public static void main(String[] args) {
+            Queue<String> queue = new LinkedList<>();
+            queue.offer("Apple"); // Enqueue
+            String item = queue.poll(); // Dequeue
+        }
+    }
+Write a program to reverse the first k elements of a Queue. 
+Design a circular Queue in Java. Explain how it handles overflow and underflow.
+Implement a Priority Queue in Java. Discuss how it differs from a standard Queue and its underlying data structure (e.g., heap).
+Solve problems involving Queues, such as:
+Breadth-First Search (BFS) in a graph or tree.
+Finding the first non-repeating character in a stream of characters. 
+Implementing a Least Recently Used (LRU) Cache.

@@ -1,0 +1,52 @@
+import java.util.concurrent.ForkJoinPool;
+import java.util.concurrent.RecursiveTask;
+
+class SumArrayTask extends RecursiveTask<Long> {
+    private final long[] array;
+    private final int start;
+    private final int end;
+
+    public SumArrayTask(long[] array, int start, int end) {
+        this.array = array;
+        this.start = start;
+        this.end = end;
+    }
+
+    @Override
+    protected Long compute() {
+        if (end - start <= 1000) { // Base case: if small enough, compute directly
+            long sum = 0;
+            for (int i = start; i < end; i++) {
+                sum += array[i];
+            }
+            return sum;
+        } else { // Recursive case: split into subtasks
+            int mid = (start + end) / 2;
+            SumArrayTask leftTask = new SumArrayTask(array, start, mid);
+            SumArrayTask rightTask = new SumArrayTask(array, mid, end);
+
+            leftTask.fork(); // Asynchronously execute left subtask
+            Long rightResult = rightTask.compute(); // Compute right subtask in current thread
+            Long leftResult = leftTask.join(); // Wait for left subtask and get its result
+
+            return leftResult + rightResult;
+        }
+    }
+}
+
+public class ForkJoinExample {
+    public static void main(String[] args) {
+        long[] data = new long[1000000];
+        for (int i = 0; i < data.length; i++) {
+            data[i] = i + 1;
+        }
+
+        ForkJoinPool pool = new ForkJoinPool();
+        Long sum = pool.invoke(new SumArrayTask(data, 0, data.length));
+        System.out.println("Sum: " + sum);
+        pool.shutdown();
+    }
+}
+
+Yes, the Java ForkJoinPool fundamentally relies on a work-stealing queue mechanism.
+Each worker thread within a ForkJoinPool maintains its own double-ended queue (deque) of tasks. When a thread completes its own tasks or needs more work, it can "steal" tasks from the deques of other busy threads. This work-stealing algorithm is a core component of the ForkJoinPool's efficiency, particularly for recursive, divide-and-conquer tasks where subtasks are frequently forked. It helps to keep all threads busy and balances the workload across the pool, minimizing thread idle time.

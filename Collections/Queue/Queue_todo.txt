@@ -1,0 +1,7 @@
+Write a program to reverse the first k elements of a Queue. 
+Design a circular Queue in Java. Explain how it handles overflow and underflow.
+Implement a Priority Queue in Java. Discuss how it differs from a standard Queue and its underlying data structure (e.g., heap).
+Solve problems involving Queues, such as:
+Breadth-First Search (BFS) in a graph or tree.
+Finding the first non-repeating character in a stream of characters. 
+Implementing a Least Recently Used (LRU) Cache.

@@ -1,0 +1,24 @@
+In Java, submit() and start() are distinct methods used for managing concurrent tasks, but they belong to different frameworks and serve different purposes:
+1. Thread.start():
+Purpose:
+start() is a method of the java.lang.Thread class. Its primary function is to initiate the execution of a new thread.
+Mechanism:
+When start() is called on a Thread object, the Java Virtual Machine (JVM) creates a new system-level thread and then invokes the run() method of that Thread object (or the Runnable object it wraps) in the newly created thread. This execution happens concurrently with the calling thread.
+Direct Thread Creation:
+start() is used when you explicitly want to create and manage individual threads.
+2. ExecutorService.submit():
+Purpose:
+submit() is a method of the java.util.concurrent.ExecutorService interface (part of the Executor Framework). It's used to submit a Runnable or Callable task to an executor for asynchronous execution.
+Mechanism:
+submit() does not directly create a new thread. Instead, it delegates the task to an underlying thread pool managed by the ExecutorService. The executor decides when and how the task will be executed (e.g., using an existing pooled thread, creating a new one if needed, or even executing it in the calling thread depending on the implementation).
+Task Abstraction:
+submit() abstracts away the complexities of thread creation and management, allowing you to focus on the task itself. It also returns a Future object, which can be used to retrieve the result of a Callable task or check its status.
+Key Differences Summarized:
+Thread Creation:
+start() directly creates a new thread; submit() delegates task execution to an ExecutorService which manages threads in a pool.
+Return Value:
+start() returns void; submit() returns a Future object for managing the task's result or status.
+Framework:
+start() is part of the basic Thread class; submit() is part of the higher-level Executor Framework for more robust concurrency management.
+Flexibility:
+submit() offers more flexibility and control over thread management through thread pools, while start() provides direct, low-level thread creation.

@@ -1,0 +1,37 @@
+
+In Java, threads can be created by either extending the Thread class or by implementing the Runnable interface. The key difference is that extending Thread makes your class a Thread itself, while implementing Runnable makes it a task that can be executed by a Thread. In most cases, implementing Runnable is preferred for better flexibility and adherence to object-oriented principles.
+
+Thread smallest process has only few or assigned instructions and process can have multiple threads.
+
+All threads in a process share Code segment(readonly)(contains complied byte code), Data Segment(contains global and static vars), Heap(objects)
+
+All threads have their own STACK(method call, local vars), Register(context switching, data related to lines of code), Counter(points to executing instructions)
+
+class MyRunnable implements Runnable {
+    @Override
+    public void run() {
+        System.out.println("Code running in a separate thread via Runnable.");
+    }
+}        
+MyRunnable runnableTask = new MyRunnable();
+Thread thread = new Thread(runnableTask);
+thread.start();
+-----------------------------------------------------------------------------------
+class MyThread extends Thread {
+    @Override
+    public void run() {
+        System.out.println("Code running in a separate thread by extending Thread.");
+    }
+}
+MyThread thread = new MyThread();
+thread.start();
+
+The join() method in multithreading environments, such as Java, is used to ensure that a calling thread waits for the completion of another specified thread before continuing its own execution. This method is crucial for managing thread synchronization and ensuring sequential execution when dependencies exist between threads.
+
+yield() is often used to give other threads a chance to execute when a thread is not doing anything critical or when there's a possibility of a resource conflict. It's rarely appropriate to use yield() in most situations. It may be useful for debugging or testing purposes, where it may help to reproduce bugs due to race conditions. 
+
+Thread class also implements Runnable
+
+
+20. What is the purpose of the finalize() method?
+Finalize() method is basically a method of Object class specially used to perform cleanup operations on unmanaged resources just before garbage collection. It is not at all intended to be called a normal method. After the complete execution of finalize() method, the object gets destroyed automatically.

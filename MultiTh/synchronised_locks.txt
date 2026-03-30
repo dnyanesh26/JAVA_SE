@@ -1,0 +1,9 @@
+
+https://www.baeldung.com/java-synchronized
+
+https://www.geeksforgeeks.org/java/reentrant-lock-in-java/
+
+https://www.baeldung.com/java-concurrent-locks
+
+https://www.geeksforgeeks.org/java/object-level-class-level-lock-java/
+

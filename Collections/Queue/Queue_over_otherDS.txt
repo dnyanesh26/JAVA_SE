@@ -1,0 +1,12 @@
+A Queue is chosen over other data structures like Arrays or Linked Lists when a First-In, First-Out (FIFO) processing order is required. While Arrays and Linked Lists offer more flexible access patterns (random access for arrays, efficient insertions/deletions at specific points for linked lists), a Queue specifically enforces this sequential processing.
+Real-world examples of Queue applications:
+CPU Scheduling:
+Operating systems use queues to manage processes waiting for CPU time. The process that has been waiting the longest is typically given access to the CPU first, ensuring fair resource allocation.
+Message Queues:
+In distributed systems or asynchronous communication, message queues store messages in the order they are received. This ensures messages are processed sequentially by the consuming application, even if the producer and consumer operate at different speeds.
+Breadth-First Search (BFS):
+This graph traversal algorithm utilizes a queue to explore nodes level by level. Nodes are added to the queue as they are discovered, and then processed in the order they were added, ensuring all neighbors at one level are visited before moving to the next.
+Printer Spooling:
+When multiple print jobs are sent to a printer, they are placed in a queue and processed one after another in the order they were submitted, preventing simultaneous printing and ensuring orderly output.
+Call Center Systems:
+Incoming calls are placed in a queue and handled by available agents in the order they were received, ensuring fairness and preventing calls from being missed

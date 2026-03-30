@@ -1,0 +1,58 @@
+
+Here are common interview questions related to the Java Set interface and its implementations:
+
+Core Concepts & Distinctions:
+
+What is the Set interface in Java and what are its key characteristics?
+Emphasis on uniqueness of elements and lack of defined order (generally).
+
+What are the main implementations of the Set interface in Java?
+HashSet, LinkedHashSet, TreeSet.
+
+Differentiate between List and Set in Java.
+Focus on ordered vs. unordered, and allowing duplicates vs. disallowing duplicates.
+
+Explain the difference between HashSet and LinkedHashSet.
+HashSet provides no guaranteed order; LinkedHashSet maintains insertion order.
+
+Explain the difference between HashSet and TreeSet.
+HashSet uses hashing for storage and retrieval; TreeSet uses a balanced binary search tree for sorted order. Discuss the implications for performance and element types.
+
+Set Operations & Behavior:
+
+How do you add elements to a Set? What happens if you try to add a duplicate element?
+
+Use add() method. Explain that adding a duplicate returns false and the Set remains unchanged.
+
+How do HashSet and LinkedHashSet handle null elements?
+Both allow a single null element.
+
+Can you add a null element to a TreeSet? Why or why not?
+No, because TreeSet relies on natural ordering or a Comparator, and null cannot be compared.
+
+How does HashSet ensure uniqueness of elements? Explain the role of hashCode() and equals() methods.
+
+Explain how hashCode() is used for initial bucket placement and equals() for resolving collisions and confirming uniqueness. Emphasize the contract between these methods.
+
+How do you iterate over a Set?
+Using an Iterator or enhanced for-loop.
+
+How do you remove elements from a Set?
+Using remove() method.
+
+Advanced & Practical Scenarios:
+When would you choose a HashSet over a TreeSet and vice-versa?
+
+Consider performance for various operations (add, remove, contains) and the need for sorted order.
+
+How can you remove duplicates from a List using a Set? Provide a code snippet.
+
+Discuss the time complexity of common operations (add, remove, contains) for HashSet, LinkedHashSet, and TreeSet.
+What is a ConcurrentSkipListSet and when would you use it?
+Introduce thread-safe Set implementation for concurrent environments.
+
+If you use a custom object as an element in a HashSet, what methods must you override and why?
+
+Reiterate the importance of hashCode() and equals().
+Explain the concept of "fail-fast" iterators in the context of Set implementations.
+Discuss ConcurrentModificationException.

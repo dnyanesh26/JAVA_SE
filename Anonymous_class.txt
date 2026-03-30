@@ -1,0 +1,45 @@
+An anonymous class in Java is a local class without a name that is declared and instantiated in a single expression. Anonymous classes are typically used when a class is needed only once, for a specific, localized purpose, and does not require reusability. 
+Characteristics of Anonymous Classes:
+
+No Name:
+As the name suggests, they lack a formal class name.
+
+Single Instantiation:
+They are defined and instantiated in one go, usually for a single-use scenario.
+
+Cannot Define Constructors:
+Since they don't have a name, they cannot have explicit constructors. Initialization can be done using instance initializer blocks.
+
+Extend Classes or Implement Interfaces:
+Anonymous classes are created by either extending an existing class (which can be abstract) or implementing an interface.
+
+Access to Enclosing Scope:
+They can access local variables from the surrounding code, provided those variables are final or "effectively final" (meaning their value is not changed after initialization).
+
+Common Use Cases:
+Event Handling: Frequently used in GUI programming (e.g., AWT, Swing, JavaFX) to define event listeners.
+
+Callbacks: Implementing interfaces for callback mechanisms where a specific action needs to be performed.
+Implementing Runnable or Callable: For defining the task to be executed by a thread.
+
+Example:
+Java
+
+interface MyInterface {
+    void doSomething();
+}
+
+public class AnonymousClassExample {
+    public static void main(String[] args) {
+        // Anonymous class implementing an interface
+        MyInterface obj = new MyInterface() {
+            @Override
+            public void doSomething() {
+                System.out.println("Doing something from an anonymous class!");
+            }
+        };
+        obj.doSomething();
+    }
+}
+
+

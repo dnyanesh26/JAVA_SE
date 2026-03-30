@@ -1,0 +1,69 @@
+1. Iterating over Key-Value Pairs (Entries):
+Using entrySet() with a for-each loop: This is a common and readable approach. The entrySet() method returns a Set view of the Map.Entry objects, each representing a key-value pair.
+Java
+
+    import java.util.HashMap;
+    import java.util.Map;
+
+    HashMap<String, Integer> map = new HashMap<>();
+    map.put("Alice", 23);
+    map.put("Bob", 27);
+
+    for (Map.Entry<String, Integer> entry : map.entrySet()) {
+        System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
+    }
+2. Iterating over Keys:
+Using keySet() with a for-each loop: The keySet() method returns a Set view of the keys. You can then use get(key) to retrieve the corresponding value. 
+Java
+
+    import java.util.HashMap;
+
+    HashMap<String, Integer> map = new HashMap<>();
+    map.put("Alice", 23);
+    map.put("Bob", 27);
+
+    for (String key : map.keySet()) {
+        Integer value = map.get(key);
+        System.out.println("Key: " + key + ", Value: " + value);
+    }
+3. Iterating over Values:
+Using values() with a for-each loop: The values() method returns a Collection view of the values. 
+Java
+
+    import java.util.HashMap;
+
+    HashMap<String, Integer> map = new HashMap<>();
+    map.put("Alice", 23);
+    map.put("Bob", 27);
+
+    for (Integer value : map.values()) {
+        System.out.println("Value: " + value);
+    }
+4. Using an Iterator (for advanced scenarios or modifications during iteration):
+You can obtain an Iterator from the entrySet() or keySet() and use its hasNext() and next() methods. This is useful if you need to remove elements during iteration.
+Java
+
+    import java.util.HashMap;
+    import java.util.Iterator;
+    import java.util.Map;
+
+    HashMap<String, Integer> map = new HashMap<>();
+    map.put("Alice", 23);
+    map.put("Bob", 27);
+
+    Iterator<Map.Entry<String, Integer>> iterator = map.entrySet().iterator();
+    while (iterator.hasNext()) {
+        Map.Entry<String, Integer> entry = iterator.next();
+        System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
+    }
+5. Using forEach() with Lambda Expressions (Java 8+):
+This provides a concise way to iterate and perform an action on each entry.
+Java
+
+    import java.util.HashMap;
+
+    HashMap<String, Integer> map = new HashMap<>();
+    map.put("Alice", 23);
+    map.put("Bob", 27);
+
+    map.forEach((key, value) -> System.out.println("Key: " + key + ", Value: " + value));

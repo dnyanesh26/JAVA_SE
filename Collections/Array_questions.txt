@@ -1,0 +1,15 @@
+Conceptual Questions:
+
+What is an array in Java? Explain its characteristics, such as fixed size, contiguous memory allocation, and ability to store elements of the same data type.
+
+Difference between Array and ArrayList: Discuss their key distinctions, including fixed vs. dynamic size, primitive vs. object storage, and performance implications.
+
+What is a Jagged Array? Describe how it differs from a regular multi-dimensional array in terms of row lengths.
+
+Where are arrays stored in JVM memory? Explain the heap memory allocation for array objects.
+
+When do ArrayIndexOutOfBoundsException and ArrayStoreException occur? Provide examples for each.
+
+Can you change the size of an array after creation? Explain why or why not, and how to achieve a similar effect (creating a new array and copying elements). 
+
+Time complexity of basic array operations: Discuss the time complexity for access, insertion, deletion, and searching in an array.

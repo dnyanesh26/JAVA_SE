@@ -1,0 +1,47 @@
+Here are common interview questions related to the java.util.List interface:
+
+What is the List interface in Java and what are its key characteristics?
+
+The List interface is a sub-interface of the Collection interface in the Java Collections Framework. It represents an ordered collection of elements, also known as a sequence. Key characteristics include:
+
+Ordered: Elements maintain their insertion order.
+
+Indexed: Elements can be accessed, inserted, or removed by their integer index.
+
+Allows Duplicates: List implementations can store duplicate elements.
+
+
+Mention the main classes that implement the List interface and explain their differences.
+
+The primary implementations are:
+ArrayList:
+Implements List using a dynamic array. Offers fast random access (O(1)) but can be slow for insertions and deletions in the middle (O(n)) due to element shifting.
+
+LinkedList:
+Implements List using a doubly-linked list. Provides fast insertions and deletions (O(1)) but slower random access (O(n)) as it requires traversing the list.
+
+Vector:
+A legacy class similar to ArrayList but synchronized, meaning it's thread-safe but potentially less performant in single-threaded environments.
+
+Stack:
+A legacy class that extends Vector and implements a Last-In, First-Out (LIFO) data structure.
+
+When would you choose ArrayList over LinkedList and vice versa?
+ArrayList is preferred
+when frequent random access (getting elements by index) is required, and insertions/deletions are primarily at the end of the list or infrequent.
+LinkedList is preferred
+when frequent insertions and deletions occur, especially in the middle of the list, and random access is less critical.
+Explain the concept of "fail-fast" iterators in the context of List implementations.
+Fail-fast iterators, used by ArrayList and LinkedList, detect structural modifications to the list (e.g., adding or removing elements) after the iterator has been created. If such a modification occurs, the iterator immediately throws a ConcurrentModificationException to prevent unpredictable behavior. How can you synchronize an ArrayList.
+Since ArrayList is not inherently thread-safe, it can be synchronized using Collections.synchronizedList():
+Java
+
+List<String> synchronizedList = Collections.synchronizedList(new ArrayList<String>());
+
+What is the difference between Iterator and ListIterator when working with List?
+
+ListIterator extends Iterator and provides additional functionalities specific to lists, such as:
+Bidirectional traversal (moving forwards and backward).
+
+Adding and replacing elements.
+Getting the index of the next or previous element.

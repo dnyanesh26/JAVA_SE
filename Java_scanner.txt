@@ -1,0 +1,56 @@
+In Java, the primary way to handle user input from the console is by using the Scanner class.
+Steps to use the Scanner class for user input:
+Import the Scanner class: Add the following line at the beginning of your Java file:
+Java
+
+    import java.util.Scanner;
+Create a Scanner object: Instantiate a Scanner object, typically by wrapping System.in, which represents the standard input stream (usually the keyboard):
+Java
+
+    Scanner scanner = new Scanner(System.in);
+Prompt the user (optional but recommended): Use System.out.print() or System.out.println() to display a message guiding the user on what to input:
+Java
+
+    System.out.print("Enter your name: ");
+Read the input: Use appropriate methods of the Scanner object to read different data types:
+scanner.next(): Reads the next token (a sequence of non-whitespace characters) as a String.
+scanner.nextLine(): Reads the entire line of input, including spaces, until the newline character is encountered, as a String.
+scanner.nextInt(): Reads the next integer.
+scanner.nextDouble(): Reads the next double.
+scanner.nextBoolean(): Reads the next boolean.
+And so on for other primitive data types.
+Example for reading a string:
+Java
+
+    String name = scanner.nextLine();
+Close the Scanner object: It is good practice to close the Scanner object when you are finished with it to release system resources:
+Java
+
+    scanner.close();
+Example:
+Java
+
+import java.util.Scanner;
+
+public class UserInputExample {
+    public static void main(String[] args) {
+        // Create a Scanner object to read input from the console
+        Scanner inputScanner = new Scanner(System.in);
+
+        // Prompt the user for their name
+        System.out.print("Please enter your name: ");
+        // Read the entire line of input as a String
+        String userName = inputScanner.nextLine();
+
+        // Prompt the user for their age
+        System.out.print("Please enter your age: ");
+        // Read the next integer
+        int userAge = inputScanner.nextInt();
+
+        // Display the collected information
+        System.out.println("Hello, " + userName + "! You are " + userAge + " years old.");
+
+        // Close the scanner to release resources
+        inputScanner.close();
+    }
+}

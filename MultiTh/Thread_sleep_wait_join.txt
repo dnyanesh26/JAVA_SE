@@ -1,0 +1,79 @@
+In the context of multi-threading, wait(), join(), and sleep() are methods used to control thread execution, but they serve different purposes and have distinct behaviors, particularly concerning resource locks.
+1. sleep()
+Purpose: Pauses the execution of the current thread for a specified duration. 
+Behavior: The thread enters a "sleeping" state and resumes after the specified time has elapsed. It does not release any locks held by the thread. 
+Example (Java):
+Java
+
+    public class SleepExample {
+        public static void main(String[] args) {
+            System.out.println("Thread starts.");
+            try {
+                Thread.sleep(2000); // Pause for 2 seconds
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            System.out.println("Thread resumes after sleeping.");
+        }
+    }
+2. wait()
+Purpose: Used for inter-thread communication and synchronization. A thread calls wait() on an object to release its lock on that object and wait until another thread calls notify() or notifyAll() on the same object to signal a condition change.
+Behavior: The thread calling wait() releases the lock on the object it's called on, allowing other threads to acquire that lock. It must be called within a synchronized block or method. 
+Example (Java):
+Java
+
+    public class WaitNotifyExample {
+        private final Object lock = new Object();
+        private boolean dataReady = false;
+
+        public void producer() {
+            synchronized (lock) {
+                // Produce data
+                dataReady = true;
+                lock.notify(); // Signal consumer
+            }
+        }
+
+        public void consumer() {
+            synchronized (lock) {
+                while (!dataReady) {
+                    try {
+                        lock.wait(); // Wait for data, releases lock
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
+                // Process data
+            }
+        }
+    }
+3. join() 
+Purpose: Ensures that one thread completes its execution before another thread proceeds. The calling thread waits for the target thread to terminate.
+Behavior: The calling thread becomes blocked until the target thread finishes its execution. It does not involve explicit lock management like wait().
+Example (Java):
+Java
+
+    public class JoinExample {
+        public static void main(String[] args) throws InterruptedException {
+            Thread workerThread = new Thread(() -> {
+                System.out.println("Worker thread performing task...");
+                try {
+                    Thread.sleep(3000); // Simulate work
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+                System.out.println("Worker thread finished.");
+            });
+
+            workerThread.start();
+            System.out.println("Main thread waiting for worker thread to complete.");
+            workerThread.join(); // Main thread waits for workerThread
+            System.out.println("Main thread resumes after worker thread completion.");
+        }
+    }
+	
+10. Why wait(), notify(), and notifyAll() methods are present in Object class?
+We know that every object has a monitor that allows the thread to hold a lock on the object. But the thread class doesn't contain any monitors. Thread usually waits for the object’s monitor (lock) by calling the wait() method on an object, and notify other threads that are waiting for the same lock using notify() or notifyAll() method.  Therefore, these three methods are called on objects only and allow all threads to communicate with each that are created on that object.
+
+18. How do threads communicate with each other?
+Threads can communicate using three methods i.e., wait(), notify(), and notifyAll().

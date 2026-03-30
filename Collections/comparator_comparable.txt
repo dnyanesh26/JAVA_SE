@@ -1,0 +1,123 @@
+Common Interview Questions:
+
+What is the primary difference between Comparable and Comparator in Java?
+Answer: Comparable defines a natural ordering for objects of a class, implemented by the class itself via the compareTo() method. Comparator provides custom sorting logic that can be external to the class, allowing for multiple sorting criteria or sorting of classes not implementing Comparable.
+
+When would you use Comparable versus Comparator?
+Answer: Use Comparable when there is a single, inherent way to order objects of a class (e.g., sorting Integer by value). Use Comparator when you need multiple sorting criteria (e.g., sorting Employee by name, then by ID), or when you cannot modify the class to implement Comparable.
+
+Explain the compareTo() method of the Comparable interface.
+Answer: The compareTo(Object o) method returns a negative integer, zero, or a positive integer as this object is less than, equal to, or greater than the specified object.
+
+Explain the compare() method of the Comparator interface.
+Answer: The compare(Object o1, Object o2) method returns a negative integer, zero, or a positive integer as the first argument is less than, equal to, or greater than the second.
+
+Can you sort a List of objects using Comparable? How?
+Answer: Yes, using Collections.sort(List<T> list) if the objects in the list implement Comparable.
+
+Can you sort a List of objects using Comparator? How?
+Answer: Yes, using Collections.sort(List<T> list, Comparator<? super T> c) or List.sort(Comparator<? super E> c).
+
+How has Java 8 enhanced the use of Comparator?
+Answer: Java 8 introduced default and static methods in the Comparator interface, such as Comparator.comparing(), thenComparing(), and reversed(), which simplify the creation and chaining of comparators using lambda expressions and method references.
+
+Provide an example of implementing Comparable for a custom class.
+Answer: 
+Java
+
+        class Person implements Comparable<Person> {
+            private String name;
+            private int age;
+
+            // Constructor, getters, etc.
+
+            @Override
+            public int compareTo(Person other) {
+                return this.name.compareTo(other.name); // Natural order by name
+            }
+        }
+Provide an example of implementing Comparator for a custom class.
+Answer:
+Java
+
+        import java.util.Comparator;
+
+        class PersonAgeComparator implements Comparator<Person> {
+            @Override
+            public int compare(Person p1, Person p2) {
+                return Integer.compare(p1.getAge(), p2.getAge()); // Custom order by age
+            }
+        }
+Can a class implement both Comparable and use Comparator for sorting?
+Answer: Yes, a class can implement Comparable to define its natural ordering, and separate Comparator implementations can be used to provide alternative or custom sorting criteria.
+
+	import java.util.Comparator;
+
+    public class NameComparator implements Comparator<Student> {
+        @Override
+        public int compare(Student s1, Student s2) {
+            // Compare students by name
+            return s1.getName().compareTo(s2.getName());
+        }
+    }
+	
+	 import java.util.ArrayList;
+    import java.util.Collections;
+    import java.util.List;
+
+    public class Main {
+        public static void main(String[] args) {
+            List<Student> students = new ArrayList<>();
+            students.add(new Student("Alice", 101));
+            students.add(new Student("Charlie", 103));
+            students.add(new Student("Bob", 102));
+
+            System.out.println("Before sorting: " + students);
+
+            // Sort using the custom NameComparator
+            Collections.sort(students, new NameComparator());
+
+            System.out.println("After sorting by name: " + students);
+        }
+    }
+	
+	public class Main {
+    public static void main(String[] args) {
+        List<Student> students = new ArrayList<>();
+        students.add(new Student("Alice", 101));
+        students.add(new Student("Charlie", 103));
+        students.add(new Student("Bob", 102));
+
+        System.out.println("Before sorting: " + students);
+
+        // Sort using a lambda expression for name comparison
+        Collections.sort(students, (s1, s2) -> s1.getName().compareTo(s2.getName()));
+
+        System.out.println("After sorting by name (lambda): " + students);
+		}
+	}
+ List<String> names = new ArrayList<>(Arrays.asList("Charlie", "Alice", "Bob"));
+    names.sort(null); // or names.sort(Comparator.naturalOrder());
+    // names now contains: ["Alice", "Bob", "Charlie"]
+	
+	
+Java 8 introduced significant enhancements to the Comparator interface by adding default and static methods. These additions simplify the creation and chaining of comparators, making sorting operations more concise and readable.
+Key Methods Introduced:
+comparing(Function<? super T, ? extends U> keyExtractor) (Static Method): This method creates a Comparator based on an extracted key. It takes a Function (often a method reference or lambda expression) that extracts a comparable key from the objects being compared.
+Java
+
+    List<Person> people = // ... list of Person objects
+    // Sort by age
+    people.sort(Comparator.comparing(Person::getAge));
+thenComparing(Comparator<? super T> other) (Default Method): This method allows chaining multiple comparators for secondary sorting. If the primary comparator considers two elements equal, the other comparator is used to determine their order.
+Java
+
+    List<Person> people = // ... list of Person objects
+    // Sort by age, then by name if ages are equal
+    people.sort(Comparator.comparing(Person::getAge).thenComparing(Person::getName));
+reversed() (Default Method): This method returns a Comparator that imposes the reverse ordering of the original Comparator. 
+Java
+
+    List<Person> people = // ... list of Person objects
+    // Sort by age in descending order
+    people.sort(Comparator.comparing(Person::getAge).reversed());
